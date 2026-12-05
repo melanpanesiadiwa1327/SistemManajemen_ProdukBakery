@@ -6,6 +6,8 @@ import java.util.HashMap;
 import java.util.Scanner;
 
 public class TokoBakery implements Serializable {
+    private static final long serialVersionUID = 1L;
+
     private String namaToko;
     private ArrayList<ProdukBakery> daftarProduk;
     private HashMap<String, Pelanggan> dataPelanggan;
@@ -61,9 +63,29 @@ public class TokoBakery implements Serializable {
         }
     }
 
+    public ProdukBakery cariProdukObjek(String nama) throws ProdukTidakDitemukanException {
+        for (ProdukBakery p : daftarProduk) {
+            if (p.getNamaProduk().equalsIgnoreCase(nama.trim())) {
+                return p;
+            }
+        }
+        throw new ProdukTidakDitemukanException("Produk dengan nama '" + nama + "' tidak terdaftar di etalase!");
+    }
+
+    public void hapusProduk(int index) {
+        if (index < 0 || index >= daftarProduk.size()) {
+            throw new IndexOutOfBoundsException("Indeks produk tidak valid.");
+        }
+        daftarProduk.remove(index);
+    }
+
     public void tambahPelanggan(Pelanggan p) {
         dataPelanggan.put(p.getIdPelanggan(), p);
         System.out.println("Berhasil menambahkan pelanggan!");
+    }
+
+    public boolean isIdPelangganTerdaftar(String id) {
+        return dataPelanggan.containsKey(id);
     }
 
     public void lihatSemuaPelanggan() {
@@ -93,8 +115,20 @@ public class TokoBakery implements Serializable {
         return this.namaToko;
     }
 
+    public void setNamaToko(String namaToko) {
+        this.namaToko = namaToko;
+    }
+
     public int getJumlahPelanggan() {
         return this.dataPelanggan.size();
+    }
+
+    public ArrayList<ProdukBakery> getDaftarProduk() {
+        return this.daftarProduk;
+    }
+
+    public ArrayList<Pelanggan> getDaftarPelanggan() {
+        return new ArrayList<>(this.dataPelanggan.values());
     }
 
     public String getSemuaProdukTeks() {
@@ -132,10 +166,8 @@ public class TokoBakery implements Serializable {
     public void simpanDataKeFile() {
         try (FileOutputStream fileKeluar = new FileOutputStream("data_bakery.dat");
              ObjectOutputStream mesinPembeku = new ObjectOutputStream(fileKeluar)) {
-            
             mesinPembeku.writeObject(this.daftarProduk);
             mesinPembeku.writeObject(this.dataPelanggan);
-            
             System.out.println("-> [SYSTEM LOG] Seluruh data produk & pelanggan berhasil disimpan (Serialization) ke 'data_bakery.dat'");
         } catch (Exception e) {
             System.out.println("-> [SYSTEM ERROR] Gagal menyimpan data: " + e.getMessage());
@@ -149,13 +181,10 @@ public class TokoBakery implements Serializable {
             System.out.println("-> [SYSTEM LOG] File 'data_bakery.dat' belum ada. Menjalankan data inisialisasi awal.");
             return;
         }
-
         try (FileInputStream fileMasuk = new FileInputStream(cekFile);
              ObjectInputStream mesinPembangkit = new ObjectInputStream(fileMasuk)) {
-            
             this.daftarProduk = (ArrayList<ProdukBakery>) mesinPembangkit.readObject();
             this.dataPelanggan = (HashMap<String, Pelanggan>) mesinPembangkit.readObject();
-            
             System.out.println("-> [SYSTEM LOG] Data sistem berhasil dimuat ulang (Deserialization) dari 'data_bakery.dat'");
         } catch (Exception e) {
             System.out.println("-> [SYSTEM ERROR] Gagal memuat data: " + e.getMessage());
@@ -169,7 +198,6 @@ public class TokoBakery implements Serializable {
             System.out.println("Belum ada log transaksi toko bakery.");
             return;
         }
-
         try (Scanner mesinBaca = new Scanner(fileLog)) {
             while (mesinBaca.hasNextLine()) {
                 System.out.println(mesinBaca.nextLine());
@@ -177,5 +205,21 @@ public class TokoBakery implements Serializable {
         } catch (FileNotFoundException e) {
             System.out.println("Gagal membaca file log: " + e.getMessage());
         }
+    }
+
+    public String bacaLogTransaksiTeks() {
+        File fileLog = new File("log_transaksi.txt");
+        if (!fileLog.exists()) {
+            return "Belum ada catatan transaksi pada log_transaksi.txt.";
+        }
+        StringBuilder sb = new StringBuilder();
+        try (Scanner mesinBaca = new Scanner(fileLog)) {
+            while (mesinBaca.hasNextLine()) {
+                sb.append(mesinBaca.nextLine()).append("\n");
+            }
+        } catch (FileNotFoundException e) {
+            return "Gagal membaca file log: " + e.getMessage();
+        }
+        return sb.toString();
     }
 }

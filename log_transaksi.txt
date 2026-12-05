@@ -1,1 +1,2 @@
 Pelanggan: Budi Santoso (P001) | Membeli: Roti Tawar Gandum (2 pcs) | Total: Rp 30000.0
+[2026-12-05] Pelanggan: Melan (P003) | Produk: Donat Matcha dan Almond x5 | Total: Rp 60000
