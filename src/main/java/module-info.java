@@ -1,7 +1,6 @@
-module com.mycompany.mavenproject1 {
+module com.mycompany.produkbakery {
     requires javafx.controls;
     requires javafx.fxml;
-
-    opens com.mycompany.mavenproject1 to javafx.fxml;
-    exports com.mycompany.mavenproject1;
+    opens com to javafx.fxml;
+    exports com;
 }

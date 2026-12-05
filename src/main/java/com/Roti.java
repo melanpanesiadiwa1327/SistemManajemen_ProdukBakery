@@ -1,37 +1,36 @@
 package com;
 
-public class Roti extends ProdukBakery implements DapatDiskon {
+public class Roti extends ProdukBakery {
+    private String varian;
 
-    private String rasa;
-
-    public Roti(String nama, double harga, int stok, String rasa) {
-        super(nama, harga, stok);
-        this.rasa = rasa;
+    public Roti(String namaProduk, double harga, int stok, String varian) {
+        super(namaProduk, harga, stok);
+        this.varian = varian;
     }
 
-    public String getRasa() {
-        return rasa;
-    }
-
-    public void setRasa(String rasa) {
-        this.rasa = rasa;
+    public String getVarian() {
+        return varian;
     }
 
     @Override
-    public void tampilkanInfo() {
-        System.out.println("Jenis : Roti");
-        super.tampilkanInfo();
-        System.out.println("Rasa  : " + rasa);
+    public void tampilkanDetail() {
+        System.out.println("Roti: " + namaProduk + " | Varian: " + varian + " | Harga: Rp " + harga + " | Stok: " + stok);
     }
 
     @Override
-    public void hitungMasaKadaluarsa() {
-        System.out.println("-> Masa Kadaluarsa: 5 hari di suhu ruang.");
+    public String getInfoTeks() {
+        return String.format("[Roti]      %s | Varian: %s | Harga: Rp %.0f | Stok: %d",
+                this.namaProduk, this.varian, this.harga, this.stok);
+    }
+
+    @Override
+    public void prosesPesanan(int jumlah) {
+        System.out.println("Memesan roti " + namaProduk + " sejumlah " + jumlah);
     }
 
     @Override
     public void terapkanDiskon(double persentase) {
-        this.harga -= (this.harga * (persentase / 100));
-        System.out.println("-> [DISKON] Diskon " + persentase + "% diterapkan. Harga baru: Rp" + this.harga);
+        this.harga = this.harga - (this.harga * (persentase / 100));
+        System.out.println("Diskon diterapkan pada " + namaProduk + ". Harga baru: Rp " + harga);
     }
 }

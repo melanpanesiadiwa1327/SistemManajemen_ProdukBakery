@@ -1,31 +1,36 @@
 package com;
 
 public class Kue extends ProdukBakery {
+    private String rasa;
 
-    private String ukuran;
-
-    public Kue(String nama, double harga, int stok, String ukuran) {
-        super(nama, harga, stok);
-        this.ukuran = ukuran;
+    public Kue(String namaProduk, double harga, int stok, String rasa) {
+        super(namaProduk, harga, stok);
+        this.rasa = rasa;
     }
 
-    public String getUkuran() {
-        return ukuran;
-    }
-
-    public void setUkuran(String ukuran) {
-        this.ukuran = ukuran;
+    public String getRasa() {
+        return rasa;
     }
 
     @Override
-    public void tampilkanInfo() {
-        System.out.println("Jenis  : Kue");
-        super.tampilkanInfo();
-        System.out.println("Ukuran : " + ukuran);
+    public void tampilkanDetail() {
+        System.out.println("Kue: " + namaProduk + " | Rasa: " + rasa + " | Harga: Rp " + harga + " | Stok: " + stok);
     }
 
     @Override
-    public void hitungMasaKadaluarsa() {
-        System.out.println("-> Masa Kadaluarsa: 7 hari jika dimasukkan kulkas.");
+    public String getInfoTeks() {
+        return String.format("[Kue]       %s | Rasa: %s | Harga: Rp %.0f | Stok: %d",
+                this.namaProduk, this.rasa, this.harga, this.stok);
+    }
+
+    @Override
+    public void prosesPesanan(int jumlah) {
+        System.out.println("Memesan kue " + namaProduk + " sejumlah " + jumlah);
+    }
+
+    @Override
+    public void terapkanDiskon(double persentase) {
+        this.harga = this.harga - (this.harga * (persentase / 100));
+        System.out.println("Diskon diterapkan pada " + namaProduk + ". Harga baru: Rp " + harga);
     }
 }

@@ -1,11 +1,10 @@
 package com;
 
-public class Donat extends ProdukBakery implements DapatDiskon, DapatDipesan {
-
+public class Donat extends ProdukBakery {
     private String topping;
 
-    public Donat(String nama, double harga, int stok, String topping) {
-        super(nama, harga, stok);
+    public Donat(String namaProduk, double harga, int stok, String topping) {
+        super(namaProduk, harga, stok);
         this.topping = topping;
     }
 
@@ -13,30 +12,25 @@ public class Donat extends ProdukBakery implements DapatDiskon, DapatDipesan {
         return topping;
     }
 
-    public void setTopping(String topping) {
-        this.topping = topping;
+    @Override
+    public void tampilkanDetail() {
+        System.out.println("Donat: " + namaProduk + " | Topping: " + topping + " | Harga: Rp " + harga + " | Stok: " + stok);
     }
 
     @Override
-    public void tampilkanInfo() {
-        System.out.println("Jenis   : Donat");
-        super.tampilkanInfo();
-        System.out.println("Topping : " + topping);
-    }
-
-    @Override
-    public void hitungMasaKadaluarsa() {
-        System.out.println("-> Masa Kadaluarsa: 2 hari di suhu ruang.");
-    }
-
-    @Override
-    public void terapkanDiskon(double persentase) {
-        this.harga -= (this.harga * (persentase / 100));
-        System.out.println("-> [DISKON] Diskon " + persentase + "% diterapkan. Harga baru: Rp" + this.harga);
+    public String getInfoTeks() {
+        return String.format("[Donat]     %s | Topping: %s | Harga: Rp %.0f | Stok: %d",
+                this.namaProduk, this.topping, this.harga, this.stok);
     }
 
     @Override
     public void prosesPesanan(int jumlah) {
-        System.out.println("-> [PESANAN] Memproses " + jumlah + " pcs donat ke dapur.");
+        System.out.println("Memesan donat " + namaProduk + " sejumlah " + jumlah);
+    }
+
+    @Override
+    public void terapkanDiskon(double persentase) {
+        this.harga = this.harga - (this.harga * (persentase / 100));
+        System.out.println("Diskon diterapkan pada " + namaProduk + ". Harga baru: Rp " + harga);
     }
 }

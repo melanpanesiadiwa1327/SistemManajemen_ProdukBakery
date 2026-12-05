@@ -1,36 +1,36 @@
 package com;
 
-public class Croissant extends ProdukBakery implements DapatDipesan {
+public class Croissant extends ProdukBakery {
+    private String varian;
 
-    private String isian;
-
-    public Croissant(String nama, double harga, int stok, String isian) {
-        super(nama, harga, stok);
-        this.isian = isian;
+    public Croissant(String namaProduk, double harga, int stok, String varian) {
+        super(namaProduk, harga, stok);
+        this.varian = varian;
     }
 
-    public String getIsian() {
-        return isian;
-    }
-
-    public void setIsian(String isian) {
-        this.isian = isian;
+    public String getVarian() {
+        return varian;
     }
 
     @Override
-    public void tampilkanInfo() {
-        System.out.println("Jenis  : Croissant");
-        super.tampilkanInfo();
-        System.out.println("Isian  : " + isian);
+    public void tampilkanDetail() {
+        System.out.println("Croissant: " + namaProduk + " | Varian: " + varian + " | Harga: Rp " + harga + " | Stok: " + stok);
     }
 
     @Override
-    public void hitungMasaKadaluarsa() {
-        System.out.println("-> Masa Kadaluarsa: 3 hari agar renyah.");
+    public String getInfoTeks() {
+        return String.format("[Croissant] %s | Varian: %s | Harga: Rp %.0f | Stok: %d",
+                this.namaProduk, this.varian, this.harga, this.stok);
     }
 
     @Override
     public void prosesPesanan(int jumlah) {
-        System.out.println("-> [PESANAN] Memproses pesanan khusus " + jumlah + " pcs croissant.");
+        System.out.println("Memesan croissant " + namaProduk + " sejumlah " + jumlah);
+    }
+
+    @Override
+    public void terapkanDiskon(double persentase) {
+        this.harga = this.harga - (this.harga * (persentase / 100));
+        System.out.println("Diskon diterapkan pada " + namaProduk + ". Harga baru: Rp " + harga);
     }
 }
